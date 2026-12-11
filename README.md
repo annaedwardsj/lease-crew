@@ -16,7 +16,6 @@ and no repeated LLM spend.
 | Agent | **CrewAI** | Lease review agent with three tools: Clause Extractor, Legal Researcher, Drafter |
 | Durability | **Diagrid** (`diagrid[crewai]`, Catalyst cloud) | `DaprWorkflowAgentRunner` turns every LLM call and tool call into a checkpoint |
 | Memory | **Relate by Neo4j** (`relate-db`) | Embedded graph: `Lease → Clause → VIOLATES → Statute`, `Clause → CITED_IN → Memo` |
-| Tracing | **Nasiko** | Agent actions, tool calls and token usage before and after the crash |
 
 ## How it works
 
@@ -83,7 +82,7 @@ The workflow trace is in the Diagrid console (catalyst.diagrid.io → Workflows)
 - **What we built:** a lease-review agent for landlord-tenant lawyers.
 - **What went wrong:** the process was killed mid-research.
 - **What happened next:** on restart, Diagrid resumed at the interrupted step. Completed
-  steps were kept, nothing was repeated, and Nasiko's traces show the token use before and after.
+  steps were kept, nothing was repeated (see the Diagrid console workflow trace). 
 
 Adapted from Diagrid's CrewAI crash-recovery quickstart
 ([diagridio/catalyst-quickstarts](https://github.com/diagridio/catalyst-quickstarts)).
