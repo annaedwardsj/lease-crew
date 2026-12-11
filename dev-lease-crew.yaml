@@ -1,0 +1,11 @@
+version: 1
+common:
+  appLogDestination: console
+apps:
+  - appID: lease-crew
+    appDirPath: ./
+    command: ["python", "lease_crew.py"]
+    appPort: 8001
+    env:
+      APP_PORT: "8001"
+      AGENT_NAME: "lease-crew"
