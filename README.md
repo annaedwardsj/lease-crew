@@ -35,11 +35,12 @@ POST /review/run
 ## Run it
 
 Requires Python 3.11–3.13, [uv](https://docs.astral.sh/uv/), the
-[Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) and an OpenAI API key.
+[Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) and an OpenAI API or Anthropic key.
 
 ```bash
 uv sync
-export OPENAI_API_KEY="your-key-here"
+export OPENAI_API_KEY="your-key-here" #or:
+export ANTHROPIC_API_KEY="..." and LLM_MODEL="anthropic/claude-haiku-5-5"
 diagrid login
 diagrid project create lease-crew --deploy-managed-kv --deploy-managed-pubsub --wait --use
 diagrid agent create lease-crew --wait
